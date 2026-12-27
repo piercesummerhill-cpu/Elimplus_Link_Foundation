@@ -59,8 +59,8 @@ footer{background:#092b50;color:#fff;padding:2rem clamp(1rem,8vw,8rem);display:f
 footer img{width:46px;height:46px;object-fit:contain;background:#fff}
 .enquiry-form{max-width:900px;background:#fff;color:var(--ink);padding:2rem;margin-top:2rem;border-radius:3px}
 .enquiry-form label{display:block;font-weight:700;margin:0 0 1rem}
-.enquiry-form input,.enquiry-form select,.enquiry-form textarea{display:block;width:100%;margin-top:.35rem;padding:.8rem;border:1px solid #9aaab5;border-radius:2px;font:inherit;color:var(--ink);background:#fff}
-.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{outline:3px solid #b4dca2;outline-offset:1px}
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea{display:block;width:100%;margin-top:.35rem;padding:.8rem;border:1px solid #6f8190;border-radius:2px;font:inherit;color:var(--ink);background:#fff}
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{outline:3px solid #0B315B;outline-offset:1px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
 .form-note{font-size:.85rem;color:#526676;margin:1rem 0 0}
 .light-form{background:var(--mist);padding:1.5rem}
