@@ -57,7 +57,7 @@ No live donation processor, bank details, payment accounts, or donation links ar
 
 This repository currently serves a static website through Cloudflare Pages. There is no authenticated content-management system or administrator dashboard configured. Updates to news, publications, project information and page content currently require editing the relevant HTML file and committing the change to GitHub. This does not yet satisfy the brief's requirement for an easy authorised-administrator publishing interface. A CMS and access-control approach must be selected and configured before launch.
 
-Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.xml` when public page URLs change.
+Shared appearance and responsive behaviour are in `styles.css`. Shared menu, keyboard dismissal, current-year and email-client form fallback behaviour are in `site.js`. Update `sitemap.xml` when public page URLs change.
 
 ## Before launch
 

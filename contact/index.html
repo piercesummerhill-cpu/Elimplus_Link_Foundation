@@ -38,26 +38,6 @@
   <img src="/elimuplus-link-foundation-logo.jpeg" alt="" aria-hidden="true">
   <p>© <span id="year"></span> ElimuPlus-Link Foundation. Empowering Tanzanian Learners for Global Impact.</p>
 </footer>
-<script>
-  const menuButton = document.querySelector('.menu');
-  const navigation = document.querySelector('#nav');
-  menuButton.addEventListener('click', () => {
-    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!expanded));
-    navigation.classList.toggle('open');
-  });
-  document.querySelector('#year').textContent = new Date().getFullYear();
-  document.querySelectorAll('form[data-email-form]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const subject = encodeURIComponent(form.dataset.subject || 'Website enquiry for ElimuPlus-Link Foundation');
-      const body = encodeURIComponent(Array.from(data.entries()).map(([key,value]) => key + ': ' + value).join('\n'));
-      window.location.href = 'mailto:info@elimupluslinkfoundation.com?subject=' + subject + '&body=' + body;
-      const notice = form.querySelector('.form-note');
-      if (notice) notice.textContent = 'Your email application should open with the enquiry prepared. Please send the message from your email application.';
-    });
-  });
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>
