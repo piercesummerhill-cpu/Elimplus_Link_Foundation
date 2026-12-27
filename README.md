@@ -52,9 +52,11 @@ No live donation processor, bank details, payment accounts, or donation links ar
 - Institutional documents are placeholders until approved current files are supplied.
 - Social media links are not added because verified official URLs were not included in the brief.
 
-## Content updates
+## Content management
 
-Edit the relevant page's `index.html` file. Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.xml` when public page URLs change.
+This repository currently serves a static website. There is no authenticated content-management system or administrator dashboard configured. Updates to news, publications, project information and page content currently require editing the relevant HTML file and committing the change to GitHub. This does not yet satisfy the brief's requirement for an easy authorised-administrator publishing interface. ELF should approve a CMS and access-control approach before launch.
+
+Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.xml` when public page URLs change.
 
 ## Before launch
 
