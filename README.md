@@ -5,7 +5,8 @@ A multi-page static website for ELIMUPLUS-LINK FOUNDATION (ELF), structured arou
 ## Main pages
 
 - `index.html` — Home
-- `about/index.html` — About Us, Our Story, Vision/Mission/Core Values, and Meet Our Founder
+- `about/index.html` — About Us, approved organisational story, vision/mission, guiding principles, core objectives, approach, and Meet Our Founder
+- `images/jumanne-tungu.jpg` — optimised founder portrait
 - `leadership-governance/index.html` — dedicated Leadership & Governance page
 - `programs/index.html` — the five programme areas and the proposed Green Schools, Sustainable Communities Initiative
 - `projects/index.html` — ongoing, completed and proposed projects
@@ -29,13 +30,13 @@ Then open `http://localhost:8000`.
 
 ## Hosting
 
-This is a static HTML/CSS website with no build step. It can be hosted by a static hosting provider. Connect this existing repository rather than creating a second repository. The hosting account, domain, DNS, email, and any future CMS should remain under ELF's control.
+The intended hosting platform is Cloudflare Pages. This is a static HTML/CSS website with no build step and the repository root is the publish directory. Connect this existing repository rather than creating a second repository. The hosting account, domain, DNS, email, and any future CMS should remain under ELF's control.
 
 Do not change DNS or publish this review branch until ELF has reviewed and approved the content and implementation.
 
 ## Forms: current limitation
 
-The partnership and contact forms currently prepare a message in the visitor's own email application using a `mailto:` link. They do not transmit, store, or process submissions on the website. A true server-backed form requires ELF to select and approve a form provider or hosting-side function, configure it, and publish an appropriate privacy notice before collecting personal information.
+The partnership and contact forms currently prepare a message in the visitor's own email application using a `mailto:` link. They do not transmit, store, or process submissions on the website. A server-backed form can be implemented with Cloudflare Pages Functions, but email delivery, credentials, data handling and a privacy notice must be configured and approved before launch.
 
 ## Donations
 
@@ -48,13 +49,13 @@ No live donation processor, bank details, payment accounts, or donation links ar
 - The functional areas are described as proposed, not fully staffed departments.
 - The Green Schools, Sustainable Communities Initiative is explicitly labelled proposed.
 - Projects are separated into ongoing, completed and proposed categories; no unverified projects are represented as active or completed.
-- The founder photograph is identified as awaiting an ELF-approved image.
+- The founder portrait supplied for the site is stored at `images/jumanne-tungu.jpg` and displayed on the About page.
 - Institutional documents are placeholders until approved current files are supplied.
 - Social media links are not added because verified official URLs were not included in the brief.
 
 ## Content management
 
-This repository currently serves a static website. There is no authenticated content-management system or administrator dashboard configured. Updates to news, publications, project information and page content currently require editing the relevant HTML file and committing the change to GitHub. This does not yet satisfy the brief's requirement for an easy authorised-administrator publishing interface. ELF should approve a CMS and access-control approach before launch.
+This repository currently serves a static website through Cloudflare Pages. There is no authenticated content-management system or administrator dashboard configured. Updates to news, publications, project information and page content currently require editing the relevant HTML file and committing the change to GitHub. This does not yet satisfy the brief's requirement for an easy authorised-administrator publishing interface. A CMS and access-control approach must be selected and configured before launch.
 
 Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.xml` when public page URLs change.
 
@@ -65,5 +66,7 @@ Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.
 3. Supply and approve the founder's professional photograph.
 4. Supply approved institutional documents and any verified project profiles, reports or news.
 5. Choose and configure a genuine form backend, plus a privacy notice, before treating website forms as live submissions.
-6. Test every page, link, form, keyboard interaction and mobile layout.
-7. Obtain ELF's review and approval before merging to the production branch or publishing.
+6. Select and configure an authenticated CMS for authorised ELF administrators.
+7. Test every page, link, form, keyboard interaction and mobile layout.
+8. Confirm Cloudflare Pages custom-domain, SSL, backup and security settings; disconnect the unnecessary separate Workers build integration.
+9. Obtain ELF's review and approval before merging to the production branch or publishing.
