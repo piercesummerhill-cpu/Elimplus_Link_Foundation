@@ -1,16 +1,24 @@
 # ElimuPlus-Link Foundation website
 
-A portable static website for ELIMUPLUS-LINK FOUNDATION (ELF). It has no build step and can be deployed to Cloudflare Pages, GitHub Pages, Netlify, Vercel, or traditional hosting.
+A multi-page static website for ELIMUPLUS-LINK FOUNDATION (ELF), structured around the Foundation's Final Website Content and Structural Amendments brief.
 
-## Files
+## Main pages
 
-- `index.html` — homepage content and accessible semantic markup
-- `styles.css` — responsive visual design
-- `assets/elimuplus-link-foundation-logo.jpeg` — supplied logo
+- `index.html` — Home
+- `about/index.html` — About Us, Our Story, Vision/Mission/Core Values, Leadership & Governance, and Meet Our Founder
+- `programs/index.html` — the five programme areas and the proposed Green Schools, Sustainable Communities Initiative
+- `projects/index.html` — ongoing, completed and proposed projects
+- `partnerships/index.html` — partnership information and enquiry form
+- `news/index.html` — News & Updates
+- `resources/index.html` — Resources, Publications and Institutional Documents
+- `contact/index.html` — official contact details and contact enquiry form
+- `support/index.html` — Support Our Mission; no unverified payment details or donation links
+
+The older `our-approach/` and `impact/` paths redirect to the relevant sections of the new structure so old links do not lead to outdated standalone content.
 
 ## Preview locally
 
-Double-click `index.html` to open it in a browser. For a more accurate local server preview, from this folder run:
+From the repository root, run:
 
 ```bash
 python3 -m http.server 8000
@@ -18,45 +26,41 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Publish with GitHub and Cloudflare Pages
+## Hosting
 
-1. On GitHub, create a new **public** repository named `elimuplus-link-foundation`.
-2. Upload `index.html`, `styles.css`, and the entire `assets` folder. Keep the folder structure unchanged.
-3. Create or sign in to an ELF-controlled Cloudflare account. Enable two-factor authentication and add at least two trusted administrators.
-4. In Cloudflare, choose **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-5. Select the GitHub repository. For this static site, select a no-framework/static configuration. Use `/` as the output directory if Cloudflare requests it. Deploy.
-6. Test the temporary `pages.dev` address on a phone and computer.
+This is a static HTML/CSS website with no build step. It can be hosted by a static hosting provider. Connect this existing repository rather than creating a second repository. The hosting account, domain, DNS, email, and any future CMS should remain under ELF's control.
 
-## Connect the .org domain after testing
+Do not change DNS or publish this review branch until ELF has reviewed and approved the content and implementation.
 
-Do not change DNS until the temporary site works.
+## Forms: current limitation
 
-1. In Cloudflare Pages, open the project → **Custom domains** → add `elimupluslinkfoundation.org` and `www.elimupluslinkfoundation.org`.
-2. Cloudflare will display the exact DNS configuration required. Follow it exactly in the Northwest Registered Agent domain dashboard, or move DNS management to Cloudflare if you prefer.
-3. Preserve all existing mail records. The public email currently uses the different `.com` domain: `info@elimupluslinkfoundation.com`; do not remove or change its MX, SPF, DKIM, or DMARC records.
-4. Set one domain as the canonical redirect (normally `https://www.elimupluslinkfoundation.org` or the non-www version—choose one), then enable HTTPS once Cloudflare indicates it is ready.
+The partnership and contact forms currently prepare a message in the visitor's own email application using a `mailto:` link. They do not transmit, store, or process submissions on the website. A true server-backed form requires ELF to select and approve a form provider or hosting-side function, configure it, and publish an appropriate privacy notice before collecting personal information.
+
+## Donations
+
+No live donation processor, bank details, payment accounts, or donation links are included. Add official donation options only after the Foundation has verified and approved its payment channels, receiving account, accounting process, donor privacy disclosures, and any applicable legal or tax wording.
+
+## Content and institutional safeguards
+
+- Do not invent Board members, photographs, profiles, achievements, statistics, partners, funding information, or project results.
+- The Board of Directors is described as not yet constituted.
+- The functional areas are described as proposed, not fully staffed departments.
+- The Green Schools, Sustainable Communities Initiative is explicitly labelled proposed.
+- Projects are separated into ongoing, completed and proposed categories; no unverified projects are represented as active or completed.
+- The founder photograph is identified as awaiting an ELF-approved image.
+- Institutional documents are placeholders until approved current files are supplied.
+- Social media links are not added because verified official URLs were not included in the brief.
 
 ## Content updates
 
-Edit text in `index.html`; edit appearance in `styles.css`; replace the logo/photo files in `assets/` while preserving their names or updating the relevant `src` attributes. Commit and push changes to GitHub; Cloudflare Pages redeploys automatically.
+Edit the relevant page's `index.html` file. Shared appearance and responsive behaviour are in `styles.css`. Update `sitemap.xml` when public page URLs change.
 
-## Donations and forms
+## Before launch
 
-No live donation processor or contact-form backend is included. The Support ELF button opens a draft email. Before enabling donations, ELF should approve the donation provider, legal entity, receiving bank account, accounting process, donor privacy disclosures, and applicable tax language. Replace the mail link only after those are confirmed.
-
-To add a form later, use a reputable form backend such as Formspree or a serverless function. Do not put API keys, payment credentials, or private donor data in this repository.
-
-## Ownership & security
-
-- Keep domain, GitHub, Cloudflare, email, donation provider, and analytics accounts under ELF ownership.
-- Use separate named user accounts, MFA, recovery codes, and at least two administrators.
-- Never commit passwords, API keys, banking details, or donor information.
-- Review access when volunteers or staff leave.
-
-## Pre-launch checklist
-
-- Confirm all phone numbers, address, registration number, and public email.
-- Obtain written approval for leadership names, biographies, metrics, testimonials, reports, and photos.
-- Confirm donation method before changing donation wording or links.
-- Add a privacy policy before collecting form submissions, analytics data, or donations.
-- Test keyboard navigation, screen-reader labels, phones, tablets, major browsers, and all links.
+1. Confirm the exact registered name and registration number against the current registration certificate.
+2. Confirm official contact details, domain, email and any official social media URLs.
+3. Supply and approve the founder's professional photograph.
+4. Supply approved institutional documents and any verified project profiles, reports or news.
+5. Choose and configure a genuine form backend, plus a privacy notice, before treating website forms as live submissions.
+6. Test every page, link, form, keyboard interaction and mobile layout.
+7. Obtain ELF's review and approval before merging to the production branch or publishing.
