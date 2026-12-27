@@ -5,7 +5,8 @@ A multi-page static website for ELIMUPLUS-LINK FOUNDATION (ELF), structured arou
 ## Main pages
 
 - `index.html` — Home
-- `about/index.html` — About Us, Our Story, Vision/Mission/Core Values, Leadership & Governance, and Meet Our Founder
+- `about/index.html` — About Us, Our Story, Vision/Mission/Core Values, and Meet Our Founder
+- `leadership-governance/index.html` — dedicated Leadership & Governance page
 - `programs/index.html` — the five programme areas and the proposed Green Schools, Sustainable Communities Initiative
 - `projects/index.html` — ongoing, completed and proposed projects
 - `partnerships/index.html` — partnership information and enquiry form
