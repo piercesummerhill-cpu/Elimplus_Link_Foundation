@@ -32,7 +32,7 @@ Then open `http://localhost:8000`.
 
 The intended hosting platform is Cloudflare Pages. This is a static HTML/CSS website with no build step and the repository root is the publish directory. Connect this existing repository rather than creating a second repository. The hosting account, domain, DNS, email, and any future CMS should remain under ELF's control.
 
-Do not change DNS or publish this review branch until ELF has reviewed and approved the content and implementation.
+ELF content approval has been confirmed by the project owner following direct review with the Foundation. Keep production DNS unchanged until live technical QA and the Cloudflare production configuration have been verified and the pull request is approved for release.
 
 ## Forms: current limitation
 
@@ -69,4 +69,4 @@ Shared appearance and responsive behaviour are in `styles.css`. Shared menu, key
 6. Select and configure an authenticated CMS for authorised ELF administrators.
 7. Test every page, link, form, keyboard interaction and mobile layout.
 8. Confirm Cloudflare Pages custom-domain, SSL, backup and security settings; disconnect the unnecessary separate Workers build integration.
-9. Obtain ELF's review and approval before merging to the production branch or publishing.
+9. Complete live visual, interaction and accessibility testing; verify the Cloudflare production project and custom domain; then merge only after technical approval.
