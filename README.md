@@ -34,6 +34,10 @@ The intended hosting platform is Cloudflare Pages. This is a static HTML/CSS web
 
 ELF content approval has been confirmed by the project owner following direct review with the Foundation. Keep production DNS unchanged until live technical QA and the Cloudflare production configuration have been verified and the pull request is approved for release.
 
+## Automated browser QA
+
+The `Browser QA` GitHub Actions workflow runs Playwright with Chromium against the local static site and the deployed `elf-brief-alignment` Cloudflare Pages preview. It checks all ten primary pages at 1440px, 768px, 390px and 320px widths; horizontal overflow; image loading and alt attributes; the responsive homepage hero; scroll-reveal sections; mobile and desktop navigation; dropdowns; project filters; form validation and email-client hand-off; the skip link; and reduced-motion behaviour. It captures representative desktop and mobile screenshots as workflow artifacts retained for 14 days.
+
 ## Forms: current limitation
 
 The partnership and contact forms currently prepare a message in the visitor's own email application using a `mailto:` link. They do not transmit, store, or process submissions on the website. A server-backed form can be implemented with Cloudflare Pages Functions, but email delivery, credentials, data handling and a privacy notice must be configured and approved before launch.
