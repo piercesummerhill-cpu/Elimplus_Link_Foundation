@@ -1,6 +1,8 @@
 name: Browser QA
 
 on:
+  push:
+    branches: [elf-brief-alignment]
   pull_request:
     branches: [main]
     paths:
