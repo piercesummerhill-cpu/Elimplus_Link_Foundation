@@ -65,7 +65,7 @@ test.describe('ELF website browser QA', () => {
       await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
       await expect(navigation).toBeVisible();
 
-      const aboutGroup = navigation.locator('details.nav-group').filter({ has: page.locator('summary', { hasText: 'About Us' }) });
+      const aboutGroup = navigation.locator('details.nav-group').filter({ hasText: 'About Us' });
       await navigation.locator('summary').filter({ hasText: 'About Us' }).click();
       await expect(aboutGroup).toHaveAttribute('open', '');
       await expect(aboutGroup.locator('.nav-submenu')).toBeVisible();
@@ -77,7 +77,7 @@ test.describe('ELF website browser QA', () => {
 
       await menuButton.click();
       await navigation.locator('summary').filter({ hasText: 'Our Programmes' }).click();
-      const programmeGroup = navigation.locator('details.nav-group').filter({ has: page.locator('summary', { hasText: 'Our Programmes' }) });
+      const programmeGroup = navigation.locator('details.nav-group').filter({ hasText: 'Our Programmes' });
       await expect(programmeGroup.locator('.nav-submenu')).toBeVisible();
       await navigation.getByRole('link', { name: 'All Programmes' }).click();
       await expect(page).toHaveURL(/\/programs\/$/);
