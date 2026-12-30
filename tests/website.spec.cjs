@@ -62,7 +62,7 @@ test.describe('ELF website browser QA', () => {
         if (path === '/' || (['/programs/', '/projects/', '/contact/'].includes(path) && ['desktop', 'mobile'].includes(viewport.label))) {
           // Reveal each section through the same scroll path a visitor uses before capturing the full page.
           for (const reveal of await page.locator('.reveal').all()) {
-            await reveal.scrollIntoViewIfNeeded();
+            await reveal.evaluate((element) => element.scrollIntoView({ block: 'center' }));
             await expect(reveal).toHaveClass(/is-visible/);
           }
           await page.evaluate(() => window.scrollTo(0, 0));
