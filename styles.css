@@ -141,7 +141,7 @@ body{background:#fff}
 .hero-card-float{margin-bottom:1rem}
 .hero+.intro:not(.intro-offset){position:relative;z-index:3;width:min(100% - 2rem,1180px);margin:-2.5rem auto 0;padding:clamp(2rem,5vw,4rem);background:#fff;box-shadow:0 18px 48px rgba(11,49,91,.08)}
 .intro-offset{z-index:3}
-.hero h1 .kinetic-word{display:inline-block;opacity:0;transform:translateY(.55em);animation:kinetic-rise .72s cubic-bezier(.2,.72,.2,1) forwards;animation-delay:calc(var(--word-index,0)*55ms + 80ms)}
+.hero h1 .kinetic-word{display:inline-block;margin-inline-end:.22em;opacity:0;transform:translateY(.55em);animation:kinetic-rise .72s cubic-bezier(.2,.72,.2,1) forwards;animation-delay:calc(var(--word-index,0)*55ms + 80ms)}
 @keyframes kinetic-rise{to{opacity:1;transform:translateY(0)}}
 main.motion-ready section.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 main.motion-ready section.reveal.is-visible{opacity:1;transform:translateY(0)}
