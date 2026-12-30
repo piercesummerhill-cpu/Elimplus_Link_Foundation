@@ -121,10 +121,16 @@ jobs:
         run: |
           for host in elimpluslinkfoundation.org www.elimpluslinkfoundation.org; do
             echo "===== $host ====="
-            for type in NS A AAAA CNAME CAA; do
+            for type in NS A AAAA CNAME CAA MX TXT; do
               echo "--- $type ---"
               dig +time=3 +tries=1 +noall +answer "$host" "$type" || true
             done
+          done
+          echo "--- _dmarc.elimpluslinkfoundation.org TXT ---"
+          dig +time=3 +tries=1 +noall +comments +answer _dmarc.elimpluslinkfoundation.org TXT || true
+          echo "--- Common DKIM selectors on elimpluslinkfoundation.org ---"
+          for selector in default google selector1 selector2; do
+            dig +time=3 +tries=1 +noall +comments +answer "${selector}._domainkey.elimpluslinkfoundation.org" TXT || true
           done
 
       - name: Inspect organisation email domain registration and DNS without changing them
