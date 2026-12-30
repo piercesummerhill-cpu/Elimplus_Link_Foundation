@@ -173,4 +173,6 @@ body.motion-ready{animation:page-enter .45s ease both}
  main.motion-ready section.reveal,main.motion-ready section.reveal.is-visible{opacity:1;transform:none;transition:none}
  .hero h1 .kinetic-word{opacity:1;transform:none;animation:none}
  .programme-card,.cards article,.document-grid article,.statement-grid article,.program-columns article,.empty-state,.button,.filter-button,.text-link,.site-header{transition:none}
+ .programme-card:hover,.programme-card:focus-visible,.cards article:hover,.document-grid article:hover,.statement-grid article:hover,.program-columns article:hover,.filter-button:hover,.button:hover{transform:none;box-shadow:none}
+ .text-link:hover{gap:.45rem}
 }
