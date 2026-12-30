@@ -103,7 +103,7 @@ jobs:
       - name: Run browser tests against deployed preview
         run: npx playwright test --reporter=line
         env:
-          BASE_URL: https://elf-brief-alignment.elimplus-link-foundation.pages.dev
+          BASE_URL: https://${{ github.head_ref || github.ref_name }}.elimplus-link-foundation.pages.dev
 
       - name: Upload preview browser screenshots
         if: always()
