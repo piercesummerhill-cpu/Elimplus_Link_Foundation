@@ -207,4 +207,7 @@ test('motion design initializes correctly and respects reduced-motion preference
   await expect(page.locator('.hero-home h1 .kinetic-word')).toHaveCount(0);
   await expect(page.locator('body')).toHaveCSS('animation-name', 'none');
   expect(await page.locator('.reveal:not(.is-visible)').count()).toBe(0);
+  const programmeCard = page.locator('.programme-card').first();
+  await programmeCard.hover();
+  await expect(programmeCard).toHaveCSS('transform', 'none');
 });
