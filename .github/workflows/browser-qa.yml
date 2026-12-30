@@ -155,8 +155,30 @@ jobs:
           curl --silent --show-error --location --head --max-time 30 https://elimpluslinkfoundation.org/ || true
           echo "===== Custom domain homepage title ====="
           curl --silent --show-error --location --max-time 30 https://elimpluslinkfoundation.org/ -o /tmp/elf-custom-domain.html || true
-          python3 -c "import re; s=open('/tmp/elf-custom-domain.html').read() if __import__('os').path.exists('/tmp/elf-custom-domain.html') else ''; print(re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S).group(0) if re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S) else 'No title found')"
           echo "===== Default Cloudflare Pages production endpoint ====="
           curl --silent --show-error --location --head --max-time 30 https://elimplus-link-foundation.pages.dev/ || true
           curl --silent --show-error --location --max-time 30 https://elimplus-link-foundation.pages.dev/ -o /tmp/elf-pages-production.html || true
-          python3 -c "import re,os; s=open('/tmp/elf-pages-production.html').read() if os.path.exists('/tmp/elf-pages-production.html') else ''; print(re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S).group(0) if re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S) else 'No title found')"
+          python3 - <<'PY'
+          import html
+          import os
+          import re
+
+          for label, path in [
+              ("custom domain", "/tmp/elf-custom-domain.html"),
+              ("default Pages production", "/tmp/elf-pages-production.html"),
+          ]:
+              print(f"===== {label} content fingerprint =====")
+              if not os.path.exists(path):
+                  print("No response body captured")
+                  continue
+              source = open(path, encoding="utf-8", errors="replace").read()
+              for name, pattern in [
+                  ("title", r"<title[^>]*>.*?</title>"),
+                  ("navigation", r"<nav[^>]*>.*?</nav>"),
+                  ("main heading", r"<h1[^>]*>.*?</h1>"),
+              ]:
+                  match = re.search(pattern, source, re.I | re.S)
+                  value = re.sub(r"<[^>]+>", " ", match.group(0)) if match else "not found"
+                  value = " ".join(html.unescape(value).split())
+                  print(f"{name}: {value[:500]}")
+          PY
