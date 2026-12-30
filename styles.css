@@ -128,3 +128,46 @@ h1,h2{font-family:var(--serif);letter-spacing:-.025em}
 @media(max-width:1000px){.hero-home{min-height:0;grid-template-columns:minmax(0,1fr)}.hero-card-float{transform:none}.programme-cards,.programme-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.programme-card,.programme-card:nth-child(4),.programme-card:nth-child(5){grid-column:auto}.impact-section{grid-template-columns:1fr}}
 @media(max-width:700px){.hero{padding-top:3.5rem;padding-bottom:3.5rem}.hero:before{width:80vw;right:-30%;top:-10%}.hero:after{display:none}.programme-cards,.programme-card-grid{grid-template-columns:1fr}.programme-card,.programme-card-grid .programme-card{min-height:0}.intro-offset{margin:0;padding-left:1.25rem;padding-right:1.25rem;box-shadow:none}.project-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.filter-button{width:100%}.impact-panel{padding:1.3rem}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.programme-card,.filter-button{transition:none}}
+
+
+/* Motion design: editorial layering, depth and restrained transitions */
+html{scroll-behavior:smooth}
+body{background:#fff}
+.hero{overflow:visible;isolation:isolate}
+.hero-copy{position:relative;z-index:2}
+.hero-card{will-change:transform}
+.hero-card-float{margin-bottom:1rem}
+.hero+.intro:not(.intro-offset){position:relative;z-index:3;width:min(100% - 2rem,1180px);margin:-2.5rem auto 0;padding:clamp(2rem,5vw,4rem);background:#fff;box-shadow:0 18px 48px rgba(11,49,91,.08)}
+.intro-offset{z-index:3}
+.hero h1 .kinetic-word{display:inline-block;opacity:0;transform:translateY(.55em);animation:kinetic-rise .72s cubic-bezier(.2,.72,.2,1) forwards;animation-delay:calc(var(--word-index,0)*55ms + 80ms)}
+@keyframes kinetic-rise{to{opacity:1;transform:translateY(0)}}
+main.motion-ready section.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+main.motion-ready section.reveal.is-visible{opacity:1;transform:translateY(0)}
+main.motion-ready section.reveal .section-heading,main.motion-ready section.reveal>.hero-copy{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.programme-card,.cards article,.document-grid article,.statement-grid article,.program-columns article,.empty-state{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease}
+.programme-card{transform-style:preserve-3d;box-shadow:0 10px 25px rgba(4,27,50,.12)}
+.programme-card:hover,.programme-card:focus-visible{transform:translateY(-8px) rotateX(1deg);box-shadow:0 22px 42px rgba(4,27,50,.2)}
+.document-grid article:hover,.statement-grid article:hover,.program-columns article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,49,91,.09);border-color:#3F7048}
+.project-status .empty-state,.project-status .program-columns article{position:relative;isolation:isolate;border-radius:4px;box-shadow:0 14px 35px rgba(11,49,91,.08)}
+.project-status .program-columns article{padding:1.6rem;background:linear-gradient(145deg,#f7faf7,#fff);border:1px solid #e0e8e2;border-top:4px solid var(--green)}
+.project-status .program-columns article:after{content:"";position:absolute;z-index:-1;inset:10px -10px -10px 10px;border:1px solid rgba(63,112,72,.2);border-radius:4px;pointer-events:none}
+.project-status .empty-state{background:linear-gradient(145deg,#f5f8f5,#fff);border-left:4px solid var(--green)}
+.project-status .empty-state:before{content:"";position:absolute;z-index:-1;inset:10px -10px -10px 10px;border:1px solid rgba(11,49,91,.12);border-radius:4px}
+.project-filter{position:relative;z-index:2}
+.filter-button{transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+.filter-button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,49,91,.12)}
+.button{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,49,91,.16)}
+.text-link{transition:gap .2s ease}.text-link:hover{gap:.7rem}
+.site-header{transition:box-shadow .25s ease,background .25s ease}
+body.motion-ready{animation:page-enter .45s ease both}
+@keyframes page-enter{from{opacity:.75}to{opacity:1}}
+@media(max-width:1000px){.hero+.intro:not(.intro-offset){width:100%;margin:0;padding:3rem clamp(1.1rem,5vw,3rem);box-shadow:none}}
+@media(max-width:700px){.hero-card-float{margin-bottom:0}.hero+.intro:not(.intro-offset){padding:2.5rem 1.25rem}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body.motion-ready{animation:none}
+ main.motion-ready section.reveal,main.motion-ready section.reveal.is-visible{opacity:1;transform:none;transition:none}
+ .hero h1 .kinetic-word{opacity:1;transform:none;animation:none}
+ .programme-card,.cards article,.document-grid article,.statement-grid article,.program-columns article,.empty-state,.button,.filter-button,.text-link,.site-header{transition:none}
+}
