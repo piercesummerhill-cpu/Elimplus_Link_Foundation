@@ -85,7 +85,7 @@ p,li,a,h1,h2,h3{overflow-wrap:anywhere}button,a,summary{touch-action:manipulatio
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-:root{--navy:#0B315B;--blue:#174A73;--green:#4D8B58;--mist:#F2F4F1;--serif:'Source Serif 4',Georgia,serif}
+:root{--navy:#0B315B;--blue:#174A73;--green:#3F7048;--mist:#F2F4F1;--serif:'Source Serif 4',Georgia,serif}
 h1,h2{font-family:var(--serif);letter-spacing:-.025em}
 .site-header{backdrop-filter:saturate(150%) blur(14px);background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(11,49,91,.045)}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#eaf1ec 0%,#f8faf8 52%,#fff 100%);padding-top:clamp(4rem,8vw,8rem);padding-bottom:clamp(4rem,8vw,8rem)}
