@@ -17,6 +17,7 @@ const primaryPages = [
 
 test.describe('ELF website browser QA', () => {
   test('all primary pages render at desktop, tablet and mobile widths', async ({ browser }) => {
+    test.setTimeout(90000);
     const viewports = [
       { width: 1440, height: 900, label: 'desktop' },
       { width: 768, height: 1024, label: 'tablet' },
@@ -54,16 +55,14 @@ test.describe('ELF website browser QA', () => {
           }).toBe(true);
         }
 
-        await page.evaluate(async () => {
-          const step = Math.max(250, window.innerHeight * 0.75);
-          for (let y = 0; y < document.body.scrollHeight; y += step) {
-            window.scrollTo(0, y);
-            await new Promise((resolve) => setTimeout(resolve, 30));
-          }
-          window.scrollTo(0, 0);
-        });
         if (path === '/' || (['/programs/', '/projects/', '/contact/'].includes(path) && ['desktop', 'mobile'].includes(viewport.label))) {
-          await page.waitForTimeout(250);
+          // Reveal each section through the same scroll path a visitor uses before capturing the full page.
+          for (const reveal of await page.locator('.reveal').all()) {
+            await reveal.scrollIntoViewIfNeeded();
+            await expect(reveal).toHaveClass(/is-visible/);
+          }
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.waitForTimeout(700);
           await page.screenshot({ path: `test-results/screenshots/${path === '/' ? 'home' : path.split('/')[1]}-${viewport.label}.png`, fullPage: true });
         }
       }
