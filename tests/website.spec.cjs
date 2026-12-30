@@ -184,3 +184,30 @@ test.describe('ELF website browser QA', () => {
     expect(hiddenRevealCount).toBe(0);
   });
 });
+
+
+test('motion design initializes correctly and respects reduced-motion preferences', async ({ page }) => {
+  await page.goto(baseURL + '/');
+
+  const heading = page.locator('.hero-home h1');
+  await expect(heading.locator('.kinetic-word').first()).toBeVisible();
+  await expect(heading).toHaveAttribute('aria-label', /.+/);
+
+  const parallaxOffset = await page.locator('.hero-home').evaluate((hero) =>
+    getComputedStyle(hero).getPropertyValue('--parallax-before-y').trim()
+  );
+  expect(parallaxOffset).not.toBe('');
+
+  const nextSection = page.locator('main section').nth(1);
+  await nextSection.scrollIntoViewIfNeeded();
+  await expect(nextSection).toHaveClass(/is-visible/);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(page.locator('.hero-home h1 .kinetic-word')).toHaveCount(0);
+  await expect(page.locator('body')).toHaveCSS('animation-name', 'none');
+  expect(await page.locator('.reveal:not(.is-visible)').count()).toBe(0);
+  const programmeCard = page.locator('.programme-card').first();
+  await programmeCard.hover();
+  await expect(programmeCard).toHaveCSS('transform', 'none');
+});
