@@ -38,6 +38,14 @@ ELF content approval has been confirmed by the project owner following direct re
 
 The `Browser QA` GitHub Actions workflow runs Playwright with Chromium against the local static site and the deployed `elf-brief-alignment` Cloudflare Pages preview. It checks all ten primary pages at 1440px, 768px, 390px and 320px widths; horizontal overflow; image loading and alt attributes; the responsive homepage hero; scroll-reveal sections; mobile and desktop navigation; dropdowns; project filters; form validation and email-client hand-off; the skip link; and reduced-motion behaviour. It captures representative desktop and mobile screenshots as workflow artifacts retained for 14 days.
 
+## Production DNS audit findings
+
+A read-only DNS/TLS audit was added to the browser QA workflow. The canonical `elimpluslinkfoundation.org` zone resolves through Cloudflare nameservers and Cloudflare edge addresses, and the current public website responds over HTTPS. Its current page content matches the existing `main` branch.
+
+The organisation profile and current site list `info@elimupluslinkfoundation.com`. However, the read-only Verisign RDAP query returned HTTP 404 and public DNS queries for the `.com` domain returned `NXDOMAIN` for NS, SOA, A/AAAA, MX, TXT and CAA, including the DMARC name. Treat this email address as unverified and not deliverable until ELF supplies a corrected, registered email domain. Do not guess a replacement or alter website/email DNS records without confirmation. The website's `mailto:` forms only open an email client; they do not send or store submissions.
+
+The Cloudflare Pages dashboard settings are not available in this environment. The public site matching `main` suggests that branch currently supplies production content, but the Pages production-branch setting and custom-domain attachment must still be checked in the account.
+
 ## Forms: current limitation
 
 The partnership and contact forms currently prepare a message in the visitor's own email application using a `mailto:` link. They do not transmit, store, or process submissions on the website. A server-backed form can be implemented with Cloudflare Pages Functions, but email delivery, credentials, data handling and a privacy notice must be configured and approved before launch.
