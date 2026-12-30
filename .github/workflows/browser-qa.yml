@@ -143,9 +143,14 @@ jobs:
           echo "--- _dmarc.elimupluslinkfoundation.com TXT ---"
           dig +time=3 +tries=1 +noall +comments +answer _dmarc.elimupluslinkfoundation.com TXT || true
 
-      - name: Check current public website TLS and response
+      - name: Check current public website and Pages production endpoint
         run: |
-          echo "===== HTTPS response ====="
+          echo "===== Custom domain HTTPS response ====="
           curl --silent --show-error --location --head --max-time 30 https://elimpluslinkfoundation.org/ || true
-          echo "===== Current homepage title ====="
-          curl --silent --show-error --location --max-time 30 https://elimpluslinkfoundation.org/ | grep -i -m 1 '<title' || true
+          echo "===== Custom domain homepage title ====="
+          curl --silent --show-error --location --max-time 30 https://elimpluslinkfoundation.org/ -o /tmp/elf-custom-domain.html || true
+          python3 -c "import re; s=open('/tmp/elf-custom-domain.html').read() if __import__('os').path.exists('/tmp/elf-custom-domain.html') else ''; print(re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S).group(0) if re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S) else 'No title found')"
+          echo "===== Default Cloudflare Pages production endpoint ====="
+          curl --silent --show-error --location --head --max-time 30 https://elimplus-link-foundation.pages.dev/ || true
+          curl --silent --show-error --location --max-time 30 https://elimplus-link-foundation.pages.dev/ -o /tmp/elf-pages-production.html || true
+          python3 -c "import re,os; s=open('/tmp/elf-pages-production.html').read() if os.path.exists('/tmp/elf-pages-production.html') else ''; print(re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S).group(0) if re.search(r'<title[^>]*>.*?</title>', s, re.I|re.S) else 'No title found')"
