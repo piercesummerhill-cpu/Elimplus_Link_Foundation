@@ -58,13 +58,12 @@ test.describe('ELF website browser QA', () => {
           const step = Math.max(250, window.innerHeight * 0.75);
           for (let y = 0; y < document.body.scrollHeight; y += step) {
             window.scrollTo(0, y);
-            await new Promise((resolve) => setTimeout(resolve, 60));
+            await new Promise((resolve) => setTimeout(resolve, 30));
           }
           window.scrollTo(0, 0);
         });
-        await page.waitForTimeout(750);
-
         if (path === '/' || (['/programs/', '/projects/', '/contact/'].includes(path) && ['desktop', 'mobile'].includes(viewport.label))) {
+          await page.waitForTimeout(250);
           await page.screenshot({ path: `test-results/screenshots/${path === '/' ? 'home' : path.split('/')[1]}-${viewport.label}.png`, fullPage: true });
         }
       }
