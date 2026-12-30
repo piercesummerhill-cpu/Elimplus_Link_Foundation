@@ -42,6 +42,44 @@
     });
   }
 
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  }
+
+  const filterButtons = document.querySelectorAll('[data-project-filter]');
+  const projectSections = document.querySelectorAll('[data-project-status]');
+  const filterStatus = document.querySelector('.filter-status');
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.projectFilter;
+      filterButtons.forEach((candidate) => {
+        const active = candidate === button;
+        candidate.classList.toggle('is-active', active);
+        candidate.setAttribute('aria-pressed', String(active));
+      });
+      projectSections.forEach((section) => {
+        section.hidden = filter !== 'all' && section.dataset.projectStatus !== filter;
+      });
+      if (filterStatus) {
+        filterStatus.textContent = filter === 'all'
+          ? 'Showing all project categories.'
+          : 'Showing ' + filter + ' projects.';
+      }
+    });
+  });
+
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 
