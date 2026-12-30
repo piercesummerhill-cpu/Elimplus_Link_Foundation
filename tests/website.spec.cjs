@@ -204,6 +204,7 @@ test('motion design initializes correctly and respects reduced-motion preference
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
-  await expect(page.locator('.hero-home h1 .kinetic-word').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.hero-home h1 .kinetic-word')).toHaveCount(0);
+  await expect(page.locator('body')).toHaveCSS('animation-name', 'none');
   expect(await page.locator('.reveal:not(.is-visible)').count()).toBe(0);
 });
