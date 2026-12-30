@@ -127,14 +127,21 @@ jobs:
             done
           done
 
-      - name: Inspect organisation email DNS records without changing them
+      - name: Inspect organisation email domain registration and DNS without changing them
         run: |
-          for type in NS MX TXT CAA; do
-            echo "--- elimupluslinkfoundation.com $type ---"
-            dig +time=3 +tries=1 +noall +answer elimupluslinkfoundation.com "$type" || true
+          echo "===== .com registration status (Verisign RDAP) ====="
+          curl --silent --show-error --location --max-time 20 \
+            https://rdap.verisign.com/com/v1/domain/elimupluslinkfoundation.com \
+            -o /tmp/elf-email-domain-rdap.json -w "HTTP %{http_code}\\n" || true
+          if test -s /tmp/elf-email-domain-rdap.json; then
+            cat /tmp/elf-email-domain-rdap.json
+          fi
+          for type in NS SOA A AAAA MX TXT CAA; do
+            echo "--- elimupluslinkfoundation.com $type (DNS status and answer) ---"
+            dig +time=3 +tries=1 +noall +comments +answer elimupluslinkfoundation.com "$type" || true
           done
           echo "--- _dmarc.elimupluslinkfoundation.com TXT ---"
-          dig +time=3 +tries=1 +noall +answer _dmarc.elimupluslinkfoundation.com TXT || true
+          dig +time=3 +tries=1 +noall +comments +answer _dmarc.elimupluslinkfoundation.com TXT || true
 
       - name: Check current public website TLS and response
         run: |
