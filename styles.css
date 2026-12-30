@@ -133,7 +133,7 @@ h1,h2{font-family:var(--serif);letter-spacing:-.025em}
 /* Motion design: editorial layering, depth and restrained transitions */
 html{scroll-behavior:smooth}
 body{background:#fff}
-.hero{overflow:visible;isolation:isolate}
+.hero{isolation:isolate}
 .hero-copy{position:relative;z-index:2}
 .hero-card{will-change:transform;translate:0 var(--parallax-y,0px)}
 .hero:before{transform:translate3d(0,var(--parallax-before-y,0px),0)}
@@ -149,6 +149,7 @@ main.motion-ready section.reveal .section-heading,main.motion-ready section.reve
 .programme-card,.cards article,.document-grid article,.statement-grid article,.program-columns article,.empty-state{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease}
 .programme-card{transform-style:preserve-3d;box-shadow:0 10px 25px rgba(4,27,50,.12)}
 .programme-card:hover,.programme-card:focus-visible{transform:translateY(-8px) rotateX(1deg);box-shadow:0 22px 42px rgba(4,27,50,.2)}
+.cards article:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(4,27,50,.2)}
 .document-grid article:hover,.statement-grid article:hover,.program-columns article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,49,91,.09);border-color:#3F7048}
 .project-status .empty-state,.project-status .program-columns article{position:relative;isolation:isolate;border-radius:4px;box-shadow:0 14px 35px rgba(11,49,91,.08)}
 .project-status .program-columns article{padding:1.6rem;background:linear-gradient(145deg,#f7faf7,#fff);border:1px solid #e0e8e2;border-top:4px solid var(--green)}
