@@ -113,3 +113,32 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 14
+  production-dns-audit:
+    name: Read-only production DNS and TLS audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect website DNS records
+        run: |
+          for host in elimpluslinkfoundation.org www.elimpluslinkfoundation.org; do
+            echo "===== $host ====="
+            for type in NS A AAAA CNAME CAA; do
+              echo "--- $type ---"
+              dig +time=3 +tries=1 +noall +answer "$host" "$type" || true
+            done
+          done
+
+      - name: Inspect organisation email DNS records without changing them
+        run: |
+          for type in NS MX TXT CAA; do
+            echo "--- elimupluslinkfoundation.com $type ---"
+            dig +time=3 +tries=1 +noall +answer elimupluslinkfoundation.com "$type" || true
+          done
+          echo "--- _dmarc.elimupluslinkfoundation.com TXT ---"
+          dig +time=3 +tries=1 +noall +answer _dmarc.elimupluslinkfoundation.com TXT || true
+
+      - name: Check current public website TLS and response
+        run: |
+          echo "===== HTTPS response ====="
+          curl --silent --show-error --location --head --max-time 30 https://elimpluslinkfoundation.org/ || true
+          echo "===== Current homepage title ====="
+          curl --silent --show-error --location --max-time 30 https://elimpluslinkfoundation.org/ | grep -i -m 1 '<title' || true
