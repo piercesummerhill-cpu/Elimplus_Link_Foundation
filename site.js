@@ -78,7 +78,8 @@
         const progress = Math.max(-1, Math.min(1, (viewportHeight - rect.top) / (viewportHeight + rect.height) - 0.5));
         const card = hero.querySelector('.hero-card');
         if (card) card.style.setProperty('--parallax-y', (progress * -13).toFixed(1) + 'px');
-        hero.style.setProperty('--parallax-progress', progress.toFixed(3));
+        hero.style.setProperty('--parallax-before-y', (progress * -18).toFixed(1) + 'px');
+        hero.style.setProperty('--parallax-after-y', (progress * 12).toFixed(1) + 'px');
       });
       ticking = false;
     };
