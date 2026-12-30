@@ -44,7 +44,26 @@ test.describe('ELF website browser QA', () => {
         expect(dimensions.body, `${path} body overflow at ${viewport.label}: ${JSON.stringify(dimensions)}`).toBeLessThanOrEqual(dimensions.viewport + 1);
 
         expect(await page.locator('img:not([alt])').count(), `${path} contains an image without an alt attribute`).toBe(0);
-        await expect.poll(() => page.locator('img').evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0)), { message: `${path} images should load at ${viewport.label}` }).toBe(true);
+
+        // Trigger scroll-reveal sections and native lazy-loaded images before visual assertions.
+        const images = await page.locator('img').all();
+        for (const image of images) {
+          await image.scrollIntoViewIfNeeded();
+          await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0), {
+            message: `${path} image ${await image.getAttribute('src')} should load at ${viewport.label}`,
+          }).toBe(true);
+        }
+
+        await page.evaluate(async () => {
+          const step = Math.max(250, window.innerHeight * 0.75);
+          for (let y = 0; y < document.body.scrollHeight; y += step) {
+            window.scrollTo(0, y);
+            await new Promise((resolve) => setTimeout(resolve, 60));
+          }
+          window.scrollTo(0, 0);
+        });
+        await page.waitForTimeout(750);
+
         if (path === '/' || (['/programs/', '/projects/', '/contact/'].includes(path) && ['desktop', 'mobile'].includes(viewport.label))) {
           await page.screenshot({ path: `test-results/screenshots/${path === '/' ? 'home' : path.split('/')[1]}-${viewport.label}.png`, fullPage: true });
         }
