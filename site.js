@@ -69,8 +69,7 @@
   });
 
   // Gentle scroll-linked depth on hero decoration and floating feature panels.
-  const parallaxTargets = document.querySelectorAll('.hero:before, .hero-card, .hero:after');
-  if (!reduceMotion && parallaxTargets.length) {
+  if (!reduceMotion && document.querySelector('.hero')) {
     let ticking = false;
     const updateParallax = () => {
       const viewportHeight = window.innerHeight || 1;
