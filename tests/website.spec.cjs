@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('fs');
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const primaryPages = [
@@ -23,6 +24,7 @@ test.describe('ELF website browser QA', () => {
       { width: 320, height: 720, label: 'small mobile' },
     ];
 
+    fs.mkdirSync('test-results/screenshots', { recursive: true });
     for (const viewport of viewports) {
       const context = await browser.newContext({ viewport });
       const page = await context.newPage();
@@ -42,6 +44,10 @@ test.describe('ELF website browser QA', () => {
         expect(dimensions.body, `${path} body overflow at ${viewport.label}: ${JSON.stringify(dimensions)}`).toBeLessThanOrEqual(dimensions.viewport + 1);
 
         expect(await page.locator('img:not([alt])').count(), `${path} contains an image without an alt attribute`).toBe(0);
+        await expect.poll(() => page.locator('img').evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0)), { message: `${path} images should load at ${viewport.label}` }).toBe(true);
+        if (path === '/' || (['/programs/', '/projects/', '/contact/'].includes(path) && ['desktop', 'mobile'].includes(viewport.label))) {
+          await page.screenshot({ path: `test-results/screenshots/${path === '/' ? 'home' : path.split('/')[1]}-${viewport.label}.png`, fullPage: true });
+        }
       }
 
       await context.close();
