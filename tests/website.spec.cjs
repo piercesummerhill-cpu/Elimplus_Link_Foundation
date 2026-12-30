@@ -35,6 +35,10 @@ test.describe('ELF website browser QA', () => {
         expect(response && response.status(), `${path} should return a successful response at ${viewport.label}`).toBe(200);
         await expect(page.locator('main#main')).toHaveCount(1);
         await expect(page.locator('h1')).toHaveCount(1);
+        if (path === '/' && viewport.width <= 1000) {
+          const heroCopy = await page.locator('.hero-home .hero-copy').boundingBox();
+          expect(heroCopy.width, `homepage hero copy should use the available width at ${viewport.label}`).toBeGreaterThan(viewport.width * 0.65);
+        }
 
         const dimensions = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
