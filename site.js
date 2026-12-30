@@ -63,7 +63,7 @@
       span.className = 'kinetic-word';
       span.style.setProperty('--word-index', index);
       span.setAttribute('aria-hidden', 'true');
-      span.textContent = word + (index < words.length - 1 ? ' ' : '');
+      span.textContent = word;
       heading.appendChild(span);
     });
   });
